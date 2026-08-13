@@ -1,0 +1,67 @@
+{
+  "skill": {
+    "name": "fashion-design-analysis-advisor",
+    "version": "1.0.0",
+    "minClaudeVersion": "4.5"
+  },
+  "agentArchitecture": {
+    "routingStrategy": "hybrid",
+    "maxAgentDepth": 3,
+    "timeoutSeconds": 120,
+    "fallbackBehavior": "graceful-degrade"
+  },
+  "llmParameters": {
+    "defaultModel": "claude-opus-4-7",
+    "temperature": 0.3,
+    "maxTokens": 4000,
+    "enableCaching": true
+  },
+  "contextManagement": {
+    "maxContextTokens": 200000,
+    "tokenBudget": {
+      "skillInstructions": 3000,
+      "references": 8000,
+      "userContext": 5000,
+      "outputGeneration": 4000
+    },
+    "compressionStrategy": "balanced"
+  },
+  "logging": {
+    "level": "info",
+    "structuredOutput": true,
+    "includeMetadata": true,
+    "logDecisionPoints": true
+  },
+  "featureFlags": {
+    "enableImageAnalysis": false,
+    "enableMarketData": false,
+    "enableSustainabilityScoring": true,
+    "enableCostEstimation": false
+  },
+  "toolRegistry": {
+    "enabledTools": [
+      "analyze_elements_principles",
+      "evaluate_silhouette_proportion",
+      "generate_color_palette",
+      "assess_trend_alignment",
+      "check_technical_feasibility",
+      "structure_critique",
+      "score_design"
+    ],
+    "toolTimeouts": {
+      "analyze_elements_principles": 30,
+      "evaluate_silhouette_proportion": 20,
+      "generate_color_palette": 15,
+      "assess_trend_alignment": 25,
+      "check_technical_feasibility": 30,
+      "structure_critique": 20,
+      "score_design": 15
+    }
+  },
+  "guardrails": {
+    "maxOutputLength": 15000,
+    "requireMethodologyCitation": true,
+    "confidenceThreshold": 0.6,
+    "allowUncertainty": true
+  }
+}

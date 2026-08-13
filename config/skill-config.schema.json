@@ -1,0 +1,235 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Fashion Design Analysis Advisor Skill Configuration",
+  "description": "Type-safe configuration schema for the fashion design analysis skill",
+  "type": "object",
+  "properties": {
+    "skill": {
+      "type": "object",
+      "description": "Core skill metadata and configuration",
+      "properties": {
+        "name": {
+          "type": "string",
+          "const": "fashion-design-analysis-advisor",
+          "description": "Unique skill identifier"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$",
+          "description": "Semantic version number"
+        },
+        "minClaudeVersion": {
+          "type": "string",
+          "description": "Minimum Claude version required"
+        }
+      },
+      "required": ["name", "version", "minClaudeVersion"]
+    },
+    "agentArchitecture": {
+      "type": "object",
+      "description": "Agent routing and hierarchy configuration",
+      "properties": {
+        "routingStrategy": {
+          "type": "string",
+          "enum": ["chain-of-thought", "modular-registry", "hybrid"],
+          "description": "Agent routing strategy"
+        },
+        "maxAgentDepth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "Maximum depth of agent delegation chain"
+        },
+        "timeoutSeconds": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 300,
+          "description": "Agent execution timeout"
+        },
+        "fallbackBehavior": {
+          "type": "string",
+          "enum": ["graceful-degrade", "fail-fast", "retry-with-backoff"],
+          "description": "Behavior when agent execution fails"
+        }
+      },
+      "required": ["routingStrategy", "maxAgentDepth", "timeoutSeconds", "fallbackBehavior"]
+    },
+    "llmParameters": {
+      "type": "object",
+      "description": "LLM interaction parameters",
+      "properties": {
+        "defaultModel": {
+          "type": "string",
+          "description": "Default model for skill operations"
+        },
+        "temperature": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Default temperature for generation"
+        },
+        "maxTokens": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 8000,
+          "description": "Maximum tokens per response"
+        },
+        "enableCaching": {
+          "type": "boolean",
+          "description": "Enable prompt caching for better performance"
+        }
+      },
+      "required": ["defaultModel", "temperature", "maxTokens", "enableCaching"]
+    },
+    "contextManagement": {
+      "type": "object",
+      "description": "Context window and token management",
+      "properties": {
+        "maxContextTokens": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 200000,
+          "description": "Maximum context window size"
+        },
+        "tokenBudget": {
+          "type": "object",
+          "description": "Token budget allocation",
+          "properties": {
+            "skillInstructions": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 10000,
+              "description": "Tokens allocated for skill instructions"
+            },
+            "references": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 50000,
+              "description": "Tokens allocated for reference materials"
+            },
+            "userContext": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 10000,
+              "description": "Tokens allocated for user context"
+            },
+            "outputGeneration": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 4000,
+              "description": "Tokens allocated for output generation"
+            }
+          },
+          "required": ["skillInstructions", "references", "userContext", "outputGeneration"]
+        },
+        "compressionStrategy": {
+          "type": "string",
+          "enum": ["aggressive", "balanced", "minimal"],
+          "description": "Context compression strategy"
+        }
+      },
+      "required": ["maxContextTokens", "tokenBudget", "compressionStrategy"]
+    },
+    "logging": {
+      "type": "object",
+      "description": "Logging and monitoring configuration",
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": ["debug", "info", "warn", "error"],
+          "description": "Logging level"
+        },
+        "structuredOutput": {
+          "type": "boolean",
+          "description": "Enable structured JSON logging"
+        },
+        "includeMetadata": {
+          "type": "boolean",
+          "description": "Include execution metadata in logs"
+        },
+        "logDecisionPoints": {
+          "type": "boolean",
+          "description": "Log critical decision points for audit"
+        }
+      },
+      "required": ["level", "structuredOutput", "includeMetadata", "logDecisionPoints"]
+    },
+    "featureFlags": {
+      "type": "object",
+      "description": "Feature flags for experimental capabilities",
+      "properties": {
+        "enableImageAnalysis": {
+          "type": "boolean",
+          "description": "Enable garment image analysis capabilities"
+        },
+        "enableMarketData": {
+          "type": "boolean",
+          "description": "Enable market trend data integration"
+        },
+        "enableSustainabilityScoring": {
+          "type": "boolean",
+          "description": "Enable sustainability impact scoring"
+        },
+        "enableCostEstimation": {
+          "type": "boolean",
+          "description": "Enable production cost estimation"
+        }
+      },
+      "required": ["enableImageAnalysis", "enableMarketData", "enableSustainabilityScoring", "enableCostEstimation"]
+    },
+    "toolRegistry": {
+      "type": "object",
+      "description": "Available tool definitions",
+      "properties": {
+        "enabledTools": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of enabled tool identifiers"
+        },
+        "toolTimeouts": {
+          "type": "object",
+          "patternProperties": {
+            ".*": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
+            }
+          },
+          "description": "Tool-specific timeouts in seconds"
+        }
+      },
+      "required": ["enabledTools", "toolTimeouts"]
+    },
+    "guardrails": {
+      "type": "object",
+      "description": "Safety and quality guardrails",
+      "properties": {
+        "maxOutputLength": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 50000,
+          "description": "Maximum output length in characters"
+        },
+        "requireMethodologyCitation": {
+          "type": "boolean",
+          "description": "Require citing methodologies used in analysis"
+        },
+        "confidenceThreshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Minimum confidence for assertions"
+        },
+        "allowUncertainty": {
+          "type": "boolean",
+          "description": "Allow expressing uncertainty in responses"
+        }
+      },
+      "required": ["maxOutputLength", "requireMethodologyCitation", "confidenceThreshold", "allowUncertainty"]
+    }
+  },
+  "required": ["skill", "agentArchitecture", "llmParameters", "contextManagement", "logging", "featureFlags", "toolRegistry", "guardrails"],
+  "additionalProperties": false
+}

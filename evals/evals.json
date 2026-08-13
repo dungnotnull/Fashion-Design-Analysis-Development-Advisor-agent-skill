@@ -1,0 +1,272 @@
+{
+  "skill_name": "fashion-design-analysis-advisor",
+  "skill_version": "1.0.0",
+  "description": "Comprehensive fashion design analysis using established design-theory principles and industry technical standards",
+  "created_date": "2026-08-04",
+  "evals": [
+    {
+      "id": 1,
+      "name": "eveningwear-critique-elements-principles",
+      "prompt": "Analyze this evening dress design using the elements and principles of design. The dress features a floor-length A-line silhouette in navy blue silk charmeuse with a V-neckline and cap sleeves. The designer states their intent is sophisticated elegance for formal evening events. Focus on line, shape, balance, and emphasis in your analysis.",
+      "expected_output": "Structured critique applying elements and principles framework with specific observations about line (vertical elongation from V-neck and A-line), shape (A-line silhouette creating graceful movement), balance (symmetrical neckline with asymmetrical detail potential), and emphasis (V-neck drawing eye to face). Should connect observations to design intent of sophisticated elegance and provide specific recommendations for preservation or refinement.",
+      "files": [],
+      "frameworks": ["elements-principles-design"],
+      "template": "critique-structured-feedback",
+      "assertions": [
+        {
+          "name": "framework_applied",
+          "description": "Elements and principles framework is explicitly named and applied",
+          "check_type": "content_includes",
+          "expected_value": "elements and principles"
+        },
+        {
+          "name": "specific_observations",
+          "description": "Analysis includes specific observations about line, shape, balance, emphasis",
+          "check_type": "content_includes",
+          "expected_value": "line"
+        },
+        {
+          "name": "intent_connection",
+          "description": "Observations are connected to stated design intent",
+          "check_type": "content_includes",
+          "expected_value": "sophisticated elegance"
+        },
+        {
+          "name": "actionable_recommendations",
+          "description": "Includes specific, actionable recommendations",
+          "check_type": "content_includes",
+          "expected_value": "recommend"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "streetwear-silhouette-proportion",
+      "prompt": "Evaluate the silhouette and proportion of this streetwear look. The outfit consists of oversized cargo pants with multiple pockets, a cropped hoodie hitting above the natural waist, and chunky platform sneakers. The designer wants to create a youthful, edgy streetwear aesthetic for Gen-Z consumers. Analyze body-form relationship, visual weight distribution, and proportion.",
+      "expected_output": "Silhouette and proportion analysis identifying visual weight concentration in lower body (cargo pants volume), shortened torso perception (cropped hoodie), and additional height/weight from platforms. Should assess proportion relative to body-form, evaluate if distribution supports edgy youth positioning, and provide specific recommendations for proportion adjustments if needed.",
+      "files": [],
+      "frameworks": ["silhouette-proportion-theory"],
+      "template": "critique-structured-feedback",
+      "assertions": [
+        {
+          "name": "framework_applied",
+          "description": "Silhouette and proportion framework is explicitly named",
+          "check_type": "content_includes",
+          "expected_value": "silhouette"
+        },
+        {
+          "name": "visual_weight_analysis",
+          "description": "Analysis includes visual weight distribution",
+          "check_type": "content_includes",
+          "expected_value": "visual weight"
+        },
+        {
+          "name": "body_form_relationship",
+          "description": "Analysis includes body-form relationship",
+          "check_type": "content_includes",
+          "expected_value": "body"
+        },
+        {
+          "name": "proportion_recommendations",
+          "description": "Includes specific proportion recommendations",
+          "check_type": "content_includes",
+          "expected_value": "proportion"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "sustainable-collection-color-palette",
+      "prompt": "Develop a color palette for a sustainable spring/summer capsule collection focused on eco-conscious consumers. The mood should be calm and sophisticated, emphasizing natural elements and environmental consciousness. The designer wants to avoid trendy brights in favor of timeless, earthy colors. Suggest a color harmony strategy and specific colors with their roles.",
+      "expected_output": "Color palette development using color theory framework. Should suggest appropriate harmony type for spring/summer (likely analogous or monochromatic with nature-inspired colors), propose 4-6 specific colors with hex values, assign roles (dominant, supporting, accent), explain psychological associations, and provide fabric recommendations that support sustainability positioning.",
+      "files": [],
+      "frameworks": ["color-theory-palettes"],
+      "template": "color-palette-analysis",
+      "assertions": [
+        {
+          "name": "framework_applied",
+          "description": "Color theory framework is explicitly applied",
+          "check_type": "content_includes",
+          "expected_value": "color theory"
+        },
+        {
+          "name": "harmony_identified",
+          "description": "Specific color harmony type is identified",
+          "check_type": "content_includes",
+          "expected_value": "harmony"
+        },
+        {
+          "name": "specific_colors",
+          "description": "Includes specific color suggestions with roles",
+          "check_type": "content_includes",
+          "expected_value": "dominant"
+        },
+        {
+          "name": "seasonal_appropriateness",
+          "description": "Addresses seasonal appropriateness",
+          "check_type": "content_includes",
+          "expected_value": "spring"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "technical-feasibility-structured-jacket",
+      "prompt": "Assess the technical feasibility and construction requirements for this tailored jacket design. The jacket features a structured peplum waist, extended shoulder line with padding, and a mix of woven wool fabric with leather contrast panels on the cuffs and collar. The designer is targeting the contemporary market with a price point of $400-500 retail.",
+      "expected_output": "Technical feasibility assessment covering pattern complexity (moderate to complex due to peplum and extended shoulders), construction challenges (mixed materials requiring different techniques), production considerations (lining, interfacing, skill level required), and cost implications relative to price point. Should provide specific feasibility score and recommendations for technical improvement or cost optimization.",
+      "files": [],
+      "frameworks": ["pattern-making-fit", "textile-behavior-drape"],
+      "template": "technical-feasibility-report",
+      "assertions": [
+        {
+          "name": "framework_applied",
+          "description": "Pattern-making or textile framework is applied",
+          "check_type": "content_includes",
+          "expected_value": "pattern"
+        },
+        {
+          "name": "complexity_assessed",
+          "description": "Pattern or construction complexity is assessed",
+          "check_type": "content_includes",
+          "expected_value": "complex"
+        },
+        {
+          "name": "fabric_considerations",
+          "description": "Fabric behavior is considered",
+          "check_type": "content_includes",
+          "expected_value": "fabric"
+        },
+        {
+          "name": "feasibility_score",
+          "description": "Includes feasibility assessment or score",
+          "check_type": "content_includes",
+          "expected_value": "feasib"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "trend-alignment-athleisure-collection",
+      "prompt": "Analyze the trend alignment of this athleisure collection. The collection includes leggings withmesh paneling, crop tops with built-in support, and hoodie dresses in a neutral palette with neon accent stitching. The designer is positioning for the contemporary activewear market targeting millennial women. Assess macro-trend positioning, micro-trend elements, and trend authenticity.",
+      "expected_output": "Trend analysis identifying macro-trends (athleisure as established category, wellness/comfort focus), micro-trend elements (mesh paneling, crop tops, neon accents), lifecycle stages (which trends are peaking vs. declining), trend strategy assessment (trend-accent vs. trend-dominant), and authenticity evaluation. Should provide specific recommendations for trend positioning and potential adjustments.",
+      "files": [],
+      "frameworks": ["trend-forecasting-methodology"],
+      "template": "critique-structured-feedback",
+      "assertions": [
+        {
+          "name": "framework_applied",
+          "description": "Trend forecasting framework is explicitly applied",
+          "check_type": "content_includes",
+          "expected_value": "trend"
+        },
+        {
+          "name": "macro_trend_identified",
+          "description": "Macro-trends are identified and analyzed",
+          "check_type": "content_includes",
+          "expected_value": "macro"
+        },
+        {
+          "name": "micro_trend_elements",
+          "description": "Micro-trend elements are identified",
+          "check_type": "content_includes",
+          "expected_value": "micro"
+        },
+        {
+          "name": "trend_strategy",
+          "description": "Trend strategy is assessed",
+          "check_type": "content_includes",
+          "expected_value": "strategy"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "collection-cohesion-review",
+      "prompt": "Review this capsule collection of five dresses for cohesion and market positioning. The collection includes: 1) A floral print wrap dress, 2) A solid color sheath in the same red as the floral background, 3) A striped shirt dress, 4) A polka dot A-line dress, and 5) A solid color shirt dress in navy. All dresses target the bridge market for professional women, Spring/Summer season. The designer's concept is 'versatile work-to-evening dressing'.",
+      "expected_output": "Collection analysis assessing cohesion (unity through color red/navy and dress category, variety through prints), concept clarity (work-to-evening versatility), individual garment quality, market alignment (bridge market appropriateness), and commercial viability. Should identify collection-wide strengths and opportunities, provide specific recommendations for strengthening cohesion, and assess overall collection impact.",
+      "files": [],
+      "frameworks": ["elements-principles-design", "color-theory-palettes", "trend-forecasting-methodology"],
+      "template": "collection-development-analysis",
+      "assertions": [
+        {
+          "name": "collection_structure",
+          "description": "Uses collection analysis structure",
+          "check_type": "content_includes",
+          "expected_value": "collection"
+        },
+        {
+          "name": "cohesion_assessed",
+          "description": "Collection cohesion is assessed",
+          "check_type": "content_includes",
+          "expected_value": "cohesion"
+        },
+        {
+          "name": "individual_garment_review",
+          "description": "Individual garments are reviewed",
+          "check_type": "content_includes",
+          "expected_value": "garment"
+        },
+        {
+          "name": "commercial_assessment",
+          "description": "Commercial viability is assessed",
+          "check_type": "content_includes",
+          "expected_value": "commercial"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "comprehensive-design-critique",
+      "prompt": "Provide a comprehensive design critique for this avant-garde runway look. The design features an asymmetric deconstructed jacket with one extended sleeve, mixed media textures including raw-edge denim and silk organza, and a monochromatic black palette with subtle textural contrast. The designer's intent is to challenge conventional fashion through architectural silhouettes and experimental construction. This is for the luxury avant-garde market. Analyze using all relevant frameworks.",
+      "expected_output": "Comprehensive critique applying multiple frameworks: elements & principles (texture contrast, asymmetry as emphasis, unity through monochromatic palette), silhouette & proportion (architectural form, body manipulation), textile behavior (mixed fabric interaction), technical feasibility (construction challenges), and trend alignment (avant-garde positioning). Should provide structured feedback with strengths, development opportunities, technical assessment, and recommendations while respecting the designer's intent to challenge conventions.",
+      "files": [],
+      "frameworks": ["elements-principles-design", "silhouette-proportion-theory", "textile-behavior-drape", "pattern-making-fit", "trend-forecasting-methodology"],
+      "template": "critique-structured-feedback",
+      "assertions": [
+        {
+          "name": "multiple_frameworks",
+          "description": "Multiple frameworks are applied",
+          "check_type": "content_includes",
+          "expected_value": "framework"
+        },
+        {
+          "name": "comprehensive_structure",
+          "description": "Uses comprehensive critique structure",
+          "check_type": "content_includes",
+          "expected_value": "executive"
+        },
+        {
+          "name": "technical_assessment",
+          "description": "Includes technical feasibility assessment",
+          "check_type": "content_includes",
+          "expected_value": "technical"
+        },
+        {
+          "name": "intent_respected",
+          "description": "Critique respects stated avant-garde intent",
+          "check_type": "content_includes",
+          "expected_value": "avant-garde"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "total_evals": 7,
+    "framework_coverage": {
+      "elements-principles-design": 3,
+      "silhouette-proportion-theory": 2,
+      "color-theory-palettes": 2,
+      "textile-behavior-drape": 2,
+      "pattern-making-fit": 2,
+      "trend-forecasting-methodology": 3
+    },
+    "template_coverage": {
+      "critique-structured-feedback": 4,
+      "collection-development-analysis": 1,
+      "color-palette-analysis": 1,
+      "technical-feasibility-report": 1
+    },
+    "market_coverage": ["eveningwear", "streetwear", "sustainable", "contemporary", "activewear", "avant-garde", "bridge"],
+    "complexity_levels": ["simple", "moderate", "complex", "very-complex"]
+  }
+}
